@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PointTreeFormer: Towards Efficient and Generalizable Tree Segmentation in 3D Point Clouds</title>
+  <meta name="description"
+        content="PointTreeFormer: Towards Efficient and Generalizable Tree Segmentation in 3D Point Clouds (WACV 2027).">
+  <meta name="keywords" content="PointTreeFormer, tree segmentation, instance segmentation, 3D point clouds, LiDAR, forest, WACV">
+
+  <!-- Open Graph / social previews -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="PointTreeFormer: Towards Efficient and Generalizable Tree Segmentation in 3D Point Clouds">
+  <meta property="og:description" content="Project page of the WACV 2027 paper PointTreeFormer.">
+  <!-- TODO: once the teaser exists, add an absolute URL, e.g.
+  <meta property="og:image" content="https://ai4trees.github.io/pointtreeformer/static/images/teaser.png"> -->
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link href="https://fonts.googleapis.com/css?family=Google+Sans|Noto+Sans|Castoro" rel="stylesheet">
+  <link rel="stylesheet" href="./static/css/bulma.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
+  <link rel="stylesheet" href="./static/css/index.css">
+  <link rel="icon" href="./static/images/favicon.svg">
+
+  <script defer src="./static/js/fontawesome.all.min.js"></script>
+  <script defer src="./static/js/index.js"></script>
+</head>
+<body>
+
+<section class="hero">
+  <div class="hero-body">
+    <div class="container is-max-desktop">
+      <div class="columns is-centered">
+        <div class="column has-text-centered">
+          <h1 class="title is-1 publication-title">PointTreeFormer: Towards Efficient and Generalizable Tree Segmentation in 3D Point Clouds</h1>
+
+          <div class="is-size-5 publication-authors">
+            <!-- TODO: add personal web pages as links and affiliation superscripts, e.g.
+                 <a href="https://...">Josafat-Mattias Burmeister</a><sup>1</sup>, -->
+            <span class="author-block">Josafat-Mattias Burmeister,</span>
+            <span class="author-block">Stefan Reder Koithahn,</span>
+            <span class="author-block">Rico Richter,</span>
+            <span class="author-block">Konstantin Spieß,</span>
+            <span class="author-block">Gordon Nossack,</span>
+            <span class="author-block">Adrian Ziupka,</span>
+            <span class="author-block">Stefano Puliti,</span>
+            <span class="author-block">Rasmus Astrup,</span>
+            <span class="author-block">Jan-Peter Mund,</span>
+            <span class="author-block">Jürgen Döllner</span>
+          </div>
+
+          <!-- TODO: affiliations, e.g.
+          <div class="is-size-5 publication-authors">
+            <span class="author-block"><sup>1</sup>Institution A,</span>
+            <span class="author-block"><sup>2</sup>Institution B</span>
+          </div> -->
+
+          <div class="is-size-5 publication-venue-wrapper">
+            <span class="publication-venue">WACV 2027</span>
+          </div>
+
+          <div class="column has-text-centered">
+            <div class="publication-links">
+              <!-- TODO: replace href="#" and remove "is-static" once the paper is online. -->
+              <span class="link-block">
+                <a href="#" class="external-link button is-normal is-rounded is-dark is-static" title="Coming soon">
+                  <span class="icon"><i class="fas fa-file-pdf"></i></span>
+                  <span>Paper</span>
+                </a>
+              </span>
+              <span class="link-block">
+                <a href="#" class="external-link button is-normal is-rounded is-dark is-static" title="Coming soon">
+                  <span class="icon"><i class="ai ai-arxiv"></i></span>
+                  <span>arXiv</span>
+                </a>
+              </span>
+              <span class="link-block">
+                <a href="https://github.com/ai4trees/pointtreeformer"
+                   class="external-link button is-normal is-rounded is-dark">
+                  <span class="icon"><i class="fab fa-github"></i></span>
+                  <span>Code</span>
+                </a>
+              </span>
+              <!-- TODO: add Zenodo link once the record is published. -->
+              <span class="link-block">
+                <a href="#" class="external-link button is-normal is-rounded is-dark is-static" title="Coming soon">
+                  <span class="icon"><i class="fas fa-database"></i></span>
+                  <span>Checkpoints</span>
+                </a>
+              </span>
+              <span class="link-block">
+                <a href="https://github.com/ai4trees/tree_seg_benchmark"
+                   class="external-link button is-normal is-rounded is-dark">
+                  <span class="icon"><i class="fas fa-chart-bar"></i></span>
+                  <span>Benchmark</span>
+                </a>
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="hero teaser">
+  <div class="container is-max-desktop">
+    <div class="hero-body">
+      <!-- TODO: replace the placeholder with the teaser figure, e.g.
+      <img src="./static/images/teaser.png" alt="Teaser figure: tree instance segmentation results of PointTreeFormer" class="teaser-image"> -->
+      <div class="figure-placeholder">Teaser figure</div>
+      <h2 class="subtitle has-text-centered">
+        <!-- TODO: one-sentence teaser caption -->
+        <span class="model-name">PointTreeFormer</span> segments individual trees in 3D point clouds.
+      </h2>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container is-max-desktop">
+    <!-- Abstract. -->
+    <div class="columns is-centered has-text-centered">
+      <div class="column is-four-fifths">
+        <h2 class="title is-3">Abstract</h2>
+        <div class="content has-text-justified">
+          <!-- TODO: paste the paper abstract here. -->
+          <p class="placeholder-text">The abstract will be added here.</p>
+        </div>
+      </div>
+    </div>
+    <!--/ Abstract. -->
+
+    <!-- Method. -->
+    <div class="columns is-centered has-text-centered">
+      <div class="column is-full-width">
+        <h2 class="title is-3">Method</h2>
+        <!-- TODO: replace the placeholder with the architecture figure, e.g.
+        <img src="./static/images/method.png" alt="Overview of the PointTreeFormer architecture"> -->
+        <div class="figure-placeholder">Method overview figure</div>
+        <div class="content has-text-justified">
+          <!-- TODO: short description of the method / figure caption. -->
+        </div>
+      </div>
+    </div>
+    <!--/ Method. -->
+
+    <!-- Results. -->
+    <div class="columns is-centered has-text-centered">
+      <div class="column is-full-width">
+        <h2 class="title is-3">Results</h2>
+        <!-- TODO: replace the placeholder with qualitative results, e.g.
+        <img src="./static/images/results.png" alt="Qualitative tree segmentation results"> -->
+        <div class="figure-placeholder">Qualitative results figure</div>
+      </div>
+    </div>
+    <!--/ Results. -->
+  </div>
+</section>
+
+<section class="section">
+  <div class="container is-max-desktop">
+    <div class="columns is-centered">
+      <div class="column is-full-width">
+        <h2 class="title is-3 has-text-centered">Code and Resources</h2>
+        <div class="content">
+          <ul>
+            <li>
+              <a href="https://github.com/ai4trees/pointtreeformer">pointtreeformer</a>:
+              Code for training PointTreeFormer and applying it to your own data, including the training,
+              evaluation, and ablation study configurations used in the paper.
+            </li>
+            <li>
+              <a href="https://github.com/ai4trees/tree_seg_benchmark">tree_seg_benchmark</a>:
+              Code used for our main evaluation, in particular for setting up the evaluation datasets and
+              computing the evaluation metrics.
+            </li>
+            <li>
+              <a href="https://github.com/ai4trees/pointtree_former_evaluation">pointtree_former_evaluation</a>:
+              Additional evaluation methods, scripts, and notebooks used for the ablation studies.
+            </li>
+            <li>
+              <a href="https://github.com/ai4trees/pointtorch">pointtorch</a> and
+              <a href="https://github.com/ai4trees/pointtree">pointtree</a>:
+              Utilities PointTreeFormer builds on (core data structures, point cloud I/O, dynamic query
+              allocation, and metric computation).
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="BibTeX">
+  <div class="container is-max-desktop content">
+    <div class="bibtex-header">
+      <h2 class="title">BibTeX</h2>
+      <button class="button is-small is-rounded" id="copy-bibtex" type="button">
+        <span class="icon"><i class="far fa-copy"></i></span>
+        <span>Copy</span>
+      </button>
+    </div>
+    <pre><code id="bibtex">@inproceedings{burmeister-2027,
+  author = {Josafat-Mattias Burmeister and Stefan Reder Koithahn and Rico Richter and Konstantin Spie{\ss} and Gordon Nossack and Adrian Ziupka and Stefano Puliti and Rasmus Astrup and Jan-Peter Mund and J{\"u}rgen D{\"o}llner},
+  booktitle = {{IEEE}/{CVF} Winter Conference on Applications of Computer Vision},
+  publisher = {{IEEE}},
+  title = {{PointTreeFormer}: Towards Efficient and Generalizable Tree Segmentation in {3D} Point Clouds},
+  year = {2027},
+}</code></pre>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="container">
+    <div class="content has-text-centered">
+      <a class="icon-link" href="https://github.com/ai4trees/pointtreeformer" title="Code">
+        <i class="fab fa-github"></i>
+      </a>
+    </div>
+    <div class="columns is-centered">
+      <div class="column is-8">
+        <div class="content has-text-centered">
+          <p>
+            This website is licensed under a <a rel="license"
+              href="https://creativecommons.org/licenses/by-sa/4.0/">Creative Commons
+            Attribution-ShareAlike 4.0 International License</a>.
+            It is based on the <a href="https://github.com/nerfies/nerfies.github.io">Nerfies</a>
+            project page template.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
