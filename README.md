@@ -35,5 +35,5 @@ in place, the `.figure-placeholder` and `.placeholder-text` styles in `static/cs
 
 This website is based on the [Nerfies project page](https://github.com/nerfies/nerfies.github.io) and, like it, is
 licensed under a [Creative Commons Attribution-ShareAlike 4.0 International License](https://creativecommons.org/licenses/by-sa/4.0/).
-It uses [Bulma](https://bulma.io/) (MIT), [Font Awesome Free](https://fontawesome.com/) (icons: CC BY 4.0,
-code: MIT), and [Academicons](https://jpswalsh.github.io/academicons/) (SIL OFL 1.1).
+It uses [Bulma](https://bulma.io/) (MIT) and [Font Awesome Free](https://fontawesome.com/) (icons: CC BY 4.0,
+code: MIT).

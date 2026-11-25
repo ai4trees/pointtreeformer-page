@@ -11,14 +11,14 @@
   <!-- Open Graph / social previews -->
   <meta property="og:type" content="website">
   <meta property="og:title" content="PointTreeFormer: Towards Efficient and Generalizable Tree Segmentation in 3D Point Clouds">
-  <meta property="og:description" content="Project page of the WACV 2027 paper PointTreeFormer.">
+  <meta property="og:description" content="PointTreeFormer is an enhanced variant of ForestFormer3D for tree segmentation in 3D point clouds that reduces inference time by more than 90% and generalizes better across forest types and acquisition modalities.">
+
   <!-- TODO: once the teaser exists, add an absolute URL, e.g.
   <meta property="og:image" content="https://ai4trees.github.io/pointtreeformer/static/images/teaser.png"> -->
   <meta name="twitter:card" content="summary_large_image">
 
   <link href="https://fonts.googleapis.com/css?family=Google+Sans|Noto+Sans|Castoro" rel="stylesheet">
   <link rel="stylesheet" href="./static/css/bulma.min.css">
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
   <link rel="stylesheet" href="./static/css/index.css">
   <link rel="icon" href="./static/images/favicon.svg">
 
@@ -69,12 +69,6 @@
                 </a>
               </span>
               <span class="link-block">
-                <a href="#" class="external-link button is-normal is-rounded is-dark is-static" title="Coming soon">
-                  <span class="icon"><i class="ai ai-arxiv"></i></span>
-                  <span>arXiv</span>
-                </a>
-              </span>
-              <span class="link-block">
                 <a href="https://github.com/ai4trees/pointtreeformer"
                    class="external-link button is-normal is-rounded is-dark">
                   <span class="icon"><i class="fab fa-github"></i></span>
@@ -85,14 +79,7 @@
               <span class="link-block">
                 <a href="#" class="external-link button is-normal is-rounded is-dark is-static" title="Coming soon">
                   <span class="icon"><i class="fas fa-database"></i></span>
-                  <span>Checkpoints</span>
-                </a>
-              </span>
-              <span class="link-block">
-                <a href="https://github.com/ai4trees/tree_seg_benchmark"
-                   class="external-link button is-normal is-rounded is-dark">
-                  <span class="icon"><i class="fas fa-chart-bar"></i></span>
-                  <span>Benchmark</span>
+                  <span>Model</span>
                 </a>
               </span>
             </div>
@@ -111,7 +98,7 @@
       <div class="figure-placeholder">Teaser figure</div>
       <h2 class="subtitle has-text-centered">
         <!-- TODO: one-sentence teaser caption -->
-        <span class="model-name">PointTreeFormer</span> segments individual trees in 3D point clouds.
+        PointTreeFormer segments individual trees in 3D point clouds.
       </h2>
     </div>
   </div>
@@ -124,8 +111,24 @@
       <div class="column is-four-fifths">
         <h2 class="title is-3">Abstract</h2>
         <div class="content has-text-justified">
-          <!-- TODO: paste the paper abstract here. -->
-          <p class="placeholder-text">The abstract will be added here.</p>
+          <p>
+            LiDAR scanning enables the acquisition of detailed 3D&nbsp;representations of forests, providing
+            valuable data for tree-level forest monitoring. In recent years, various deep learning methods have
+            been proposed for tree segmentation in 3D point clouds to facilitate the effective use of such data.
+            Among these, ForestFormer3D achieves improved accuracy and generalization compared to previous
+            approaches, but at high computational cost and with weaker performance on deciduous than on
+            coniferous forests.
+          </p>
+          <p>
+            We present PointTreeFormer, an enhanced variant of ForestFormer3D
+            that improves both computational efficiency and generalization. We optimize the inference pipeline,
+            introduce an optimized block-based merging approach, and adapt the number of instance queries to
+            forest structure at inference time. Together, these changes reduce inference time by more than
+            90% compared to ForestFormer3D. To improve robustness across diverse forest types, we incorporate
+            TreeMix data augmentation and train on a combination of datasets with heterogeneous semantic labels.
+            As a result, the model achieves improved generalization across diverse forest types and acquisition
+            modalities.
+          </p>
         </div>
       </div>
     </div>
@@ -135,11 +138,21 @@
     <div class="columns is-centered has-text-centered">
       <div class="column is-full-width">
         <h2 class="title is-3">Method</h2>
-        <!-- TODO: replace the placeholder with the architecture figure, e.g.
-        <img src="./static/images/method.png" alt="Overview of the PointTreeFormer architecture"> -->
-        <div class="figure-placeholder">Method overview figure</div>
+        <img src="./static/images/method.png" width="2074" height="930"
+             alt="Overview of the PointTreeFormer pipeline: data preprocessing and loading, model architecture and training, and postprocessing">
         <div class="content has-text-justified">
-          <!-- TODO: short description of the method / figure caption. -->
+          <p>
+            Overview of our tree segmentation pipeline. Our main contributions are highlighted in yellow.
+          </p>
+          <p class="is-size-7">
+            <i>N</i>/<i>V</i> = number of points/voxels in the full scene-level point cloud;
+            <i>N<sub>i</sub></i>/<i>V<sub>i</sub></i> = number of points/voxels in block&nbsp;<i>i</i>;
+            <i>V&prime;<sub>i</sub></i> = number of voxels in block&nbsp;<i>i</i> after augmentation, with
+            <i>V<sub>i</sub></i> = <i>V&prime;<sub>i</sub></i> during inference;
+            <i>C</i><sub>1</sub> = number of semantic classes predicted by the auxiliary binary semantic
+            segmentation head; <i>C</i><sub>2</sub> = number of semantic classes predicted by the detailed
+            auxiliary semantic segmentation head and the query decoder; <i>I</i> = number of instance queries.
+          </p>
         </div>
       </div>
     </div>
@@ -152,43 +165,83 @@
         <!-- TODO: replace the placeholder with qualitative results, e.g.
         <img src="./static/images/results.png" alt="Qualitative tree segmentation results"> -->
         <div class="figure-placeholder">Qualitative results figure</div>
-      </div>
-    </div>
-    <!--/ Results. -->
-  </div>
-</section>
 
-<section class="section">
-  <div class="container is-max-desktop">
-    <div class="columns is-centered">
-      <div class="column is-full-width">
-        <h2 class="title is-3 has-text-centered">Code and Resources</h2>
-        <div class="content">
-          <ul>
-            <li>
-              <a href="https://github.com/ai4trees/pointtreeformer">pointtreeformer</a>:
-              Code for training PointTreeFormer and applying it to your own data, including the training,
-              evaluation, and ablation study configurations used in the paper.
-            </li>
-            <li>
-              <a href="https://github.com/ai4trees/tree_seg_benchmark">tree_seg_benchmark</a>:
-              Code used for our main evaluation, in particular for setting up the evaluation datasets and
-              computing the evaluation metrics.
-            </li>
-            <li>
-              <a href="https://github.com/ai4trees/pointtree_former_evaluation">pointtree_former_evaluation</a>:
-              Additional evaluation methods, scripts, and notebooks used for the ablation studies.
-            </li>
-            <li>
-              <a href="https://github.com/ai4trees/pointtorch">pointtorch</a> and
-              <a href="https://github.com/ai4trees/pointtree">pointtree</a>:
-              Utilities PointTreeFormer builds on (core data structures, point cloud I/O, dynamic query
-              allocation, and metric computation).
-            </li>
-          </ul>
+        <h3 class="title is-4 results-subtitle">Tree instance segmentation</h3>
+        <div class="content has-text-justified">
+          <p>
+            Instance segmentation metrics on nine datasets. For each dataset, we show
+            PointTreeFormer, ForestFormer3D, and the strongest remaining baseline,
+            selected by instance detection F<sub>1</sub>-score. <strong>Bold</strong>: best result;
+            <span class="second-best">underlined</span>: second-best result.
+          </p>
+        </div>
+        <div class="table-container">
+          <table class="table is-narrow is-fullwidth results-table">
+            <thead>
+              <tr>
+                <th rowspan="2" scope="col" class="dataset">Dataset</th>
+                <th rowspan="2" scope="col" class="method">Method</th>
+                <th colspan="3" scope="colgroup" class="col-group">Instance detection</th>
+                <th colspan="3" scope="colgroup" class="col-group">Instance segmentation</th>
+                <th rowspan="2" scope="col">Runtime<br>(hh:mm)</th>
+              </tr>
+              <tr>
+                <th scope="col">F<sub>1</sub></th>
+                <th scope="col">Prec.</th>
+                <th scope="col">Rec.</th>
+                <th scope="col">mIoU</th>
+                <th scope="col">mPrec.</th>
+                <th scope="col">mRec.</th>
+              </tr>
+            </thead>
+              <tbody>
+                <tr class="split-row"><th colspan="9">Test splits</th></tr>
+                <tr class="dataset-start"><th rowspan="3" scope="rowgroup" class="dataset">FOR-instance V2</th><td class="method">ForAINet</td><td>0.72</td><td>0.93</td><td>0.58</td><td>0.57</td><td>0.61</td><td><span class="second-best">0.89</span></td><td>2:52</td></tr>
+                <tr><td class="method">ForestFormer3D</td><td><span class="second-best">0.86</span></td><td><strong>0.97</strong></td><td><span class="second-best">0.77</span></td><td><span class="second-best">0.72</span></td><td><span class="second-best">0.78</span></td><td>0.87</td><td>4:14</td></tr>
+                <tr class="ours"><td class="method">PointTreeFormer</td><td><strong>0.89</strong></td><td><span class="second-best">0.96</span></td><td><strong>0.84</strong></td><td><strong>0.78</strong></td><td><strong>0.85</strong></td><td><strong>0.90</strong></td><td>0:29</td></tr>
+                <tr class="dataset-start"><th rowspan="3" scope="rowgroup" class="dataset">Litchfield</th><td class="method">treeX v2 (TLS)</td><td><span class="second-best">0.82</span></td><td>0.74</td><td>0.91</td><td>0.85</td><td>0.89</td><td>0.95</td><td>0:03</td></tr>
+                <tr><td class="method">ForestFormer3D</td><td>0.78</td><td>0.69</td><td>0.91</td><td><span class="second-best">0.88</span></td><td>0.92</td><td>0.94</td><td>0:56</td></tr>
+                <tr class="ours"><td class="method">PointTreeFormer</td><td><strong>0.95</strong></td><td><strong>0.95</strong></td><td><strong>0.96</strong></td><td><strong>0.94</strong></td><td><strong>0.96</strong></td><td><strong>0.97</strong></td><td><strong>0:02</strong></td></tr>
+                <tr class="dataset-start"><th rowspan="3" scope="rowgroup" class="dataset">Ofental</th><td class="method">RayCloudTools</td><td><span class="second-best">0.74</span></td><td>0.80</td><td><strong>0.70</strong></td><td><strong>0.58</strong></td><td><strong>0.69</strong></td><td>0.80</td><td>0:18</td></tr>
+                <tr><td class="method">ForestFormer3D</td><td>0.67</td><td><span class="second-best">0.98</span></td><td>0.51</td><td>0.46</td><td>0.51</td><td>0.78</td><td>4:01</td></tr>
+                <tr class="ours"><td class="method">PointTreeFormer</td><td><strong>0.77</strong></td><td>0.90</td><td><span class="second-best">0.67</span></td><td><span class="second-best">0.58</span></td><td><span class="second-best">0.66</span></td><td><span class="second-best">0.83</span></td><td><strong>0:02</strong></td></tr>
+                <tr class="dataset-start"><th rowspan="3" scope="rowgroup" class="dataset">Robson Creek</th><td class="method">treeX v2 (TLS)</td><td><span class="second-best">0.37</span></td><td>0.35</td><td>0.40</td><td>0.44</td><td><span class="second-best">0.54</span></td><td>0.75</td><td>0:05</td></tr>
+                <tr><td class="method">ForestFormer3D</td><td>0.24</td><td><span class="second-best">0.79</span></td><td>0.14</td><td>0.17</td><td>0.22</td><td>0.44</td><td>1:59</td></tr>
+                <tr class="ours"><td class="method">PointTreeFormer</td><td><strong>0.55</strong></td><td>0.73</td><td><span class="second-best">0.44</span></td><td><span class="second-best">0.45</span></td><td>0.53</td><td>0.74</td><td><strong>0:02</strong></td></tr>
+                <tr class="dataset-start"><th rowspan="3" scope="rowgroup" class="dataset">Wytham Woods</th><td class="method">RayCloudTools</td><td><span class="second-best">0.57</span></td><td>0.52</td><td><span class="second-best">0.62</span></td><td><span class="second-best">0.58</span></td><td><strong>0.70</strong></td><td>0.78</td><td><span class="second-best">0:04</span></td></tr>
+                <tr><td class="method">ForestFormer3D</td><td>0.46</td><td>0.56</td><td>0.40</td><td>0.41</td><td>0.50</td><td>0.72</td><td>1:37</td></tr>
+                <tr class="ours"><td class="method">PointTreeFormer</td><td><strong>0.70</strong></td><td>0.75</td><td><strong>0.67</strong></td><td><strong>0.62</strong></td><td><span class="second-best">0.69</span></td><td>0.84</td><td><strong>0:02</strong></td></tr>
+              </tbody>
+              <tbody>
+                <tr class="split-row"><th colspan="9">Independent evaluation datasets</th></tr>
+                <tr class="dataset-start"><th rowspan="3" scope="rowgroup" class="dataset">ForestSemantic</th><td class="method">treeX v2 (TLS)</td><td><strong>0.62</strong></td><td><span class="second-best">0.59</span></td><td>0.66</td><td>0.62</td><td>0.66</td><td><span class="second-best">0.91</span></td><td>0:29</td></tr>
+                <tr><td class="method">ForestFormer3D</td><td><span class="second-best">0.61</span></td><td>0.54</td><td><span class="second-best">0.70</span></td><td><span class="second-best">0.67</span></td><td><span class="second-best">0.70</span></td><td>0.89</td><td>21:49</td></tr>
+                <tr class="ours"><td class="method">PointTreeFormer</td><td>0.57</td><td>0.47</td><td><strong>0.73</strong></td><td><strong>0.69</strong></td><td><strong>0.74</strong></td><td>0.88</td><td><strong>0:14</strong></td></tr>
+                <tr class="dataset-start"><th rowspan="3" scope="rowgroup" class="dataset">3D Forest</th><td class="method">treeX v2 (ULS)</td><td><span class="second-best">0.88</span></td><td>0.92</td><td><span class="second-best">0.85</span></td><td><span class="second-best">0.81</span></td><td><strong>0.88</strong></td><td><span class="second-best">0.91</span></td><td>0:00</td></tr>
+                <tr><td class="method">ForestFormer3D</td><td>0.86</td><td><strong>1.00</strong></td><td>0.75</td><td>0.68</td><td>0.73</td><td>0.91</td><td>0:02</td></tr>
+                <tr class="ours"><td class="method">PointTreeFormer</td><td><strong>0.94</strong></td><td><span class="second-best">0.96</span></td><td><strong>0.93</strong></td><td><strong>0.81</strong></td><td><span class="second-best">0.86</span></td><td>0.91</td><td>0:01</td></tr>
+                <tr class="dataset-start"><th rowspan="3" scope="rowgroup" class="dataset">LAUTx</th><td class="method">treeX v2 (TLS)</td><td><span class="second-best">0.89</span></td><td><span class="second-best">0.99</span></td><td>0.81</td><td>0.74</td><td>0.78</td><td><strong>0.93</strong></td><td>0:57</td></tr>
+                <tr><td class="method">ForestFormer3D</td><td>0.88</td><td>0.93</td><td>0.83</td><td>0.76</td><td>0.85</td><td>0.87</td><td>25:15</td></tr>
+                <tr class="ours"><td class="method">PointTreeFormer</td><td><strong>0.89</strong></td><td>0.96</td><td>0.84</td><td>0.78</td><td><strong>0.89</strong></td><td>0.83</td><td><strong>0:14</strong></td></tr>
+                <tr class="dataset-start"><th rowspan="3" scope="rowgroup" class="dataset">TreeLearn</th><td class="method">TreeLearn</td><td><strong>0.96</strong></td><td><strong>0.92</strong></td><td><strong>1.00</strong></td><td><strong>0.95</strong></td><td><strong>0.96</strong></td><td><strong>0.99</strong></td><td>0:40</td></tr>
+                <tr><td class="method">ForestFormer3D</td><td>0.91</td><td>0.88</td><td>0.95</td><td>0.86</td><td>0.91</td><td>0.94</td><td>7:58</td></tr>
+                <tr class="ours"><td class="method">PointTreeFormer</td><td><span class="second-best">0.93</span></td><td><span class="second-best">0.88</span></td><td><span class="second-best">1.00</span></td><td><span class="second-best">0.91</span></td><td><span class="second-best">0.95</span></td><td>0.96</td><td><strong>0:04</strong></td></tr>
+              </tbody>
+          </table>
+        </div>
+        <div class="content has-text-justified table-notes">
+          <p>
+            Detection metrics count a predicted tree as a true positive if its point-wise IoU with a reference tree
+            exceeds 0.5. Segmentation metrics (mIoU, mPrec., mRec.) match each reference tree to the prediction with
+            the highest overlap and average point-wise IoU, precision, and recall. Each method was run three times
+            without retraining; accuracy metrics are averaged over the three runs, and runtime is the minimum
+            wall-clock time over the three runs, measured on a compute node with an AMD EPYC 7742 CPU
+            (32 cores at 2.25&nbsp;GHz) and an NVIDIA A100 GPU (40&nbsp;GB).
+          </p>
         </div>
       </div>
     </div>
+    <!--/ Results. -->
   </div>
 </section>
 
