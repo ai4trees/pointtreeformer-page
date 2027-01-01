@@ -27,10 +27,121 @@ body {
   font-family: 'Google Sans', sans-serif;
 }
 
-.teaser-image {
+/* Split view slider. --position is the divider position and is updated in index.js. */
+.compare-slider {
+  --position: 50%;
+  position: relative;
+  overflow: hidden;
+  margin-bottom: 1rem;
+}
+
+.compare-slider img {
   display: block;
   width: 100%;
-  margin-bottom: 1rem;
+  height: auto;
+}
+
+.compare-slider .compare-overlay {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+  clip-path: inset(0 calc(100% - var(--position)) 0 0);
+}
+
+.compare-label {
+  position: absolute;
+  top: 0;
+  padding: 0.2em 0.7em;
+  border-radius: 1em;
+  background: rgba(54, 54, 54, 0.85);
+  color: #fff;
+  font-size: 0.85rem;
+}
+
+.compare-label-left {
+  left: 0;
+}
+
+.compare-label-right {
+  right: 0;
+}
+
+.compare-divider {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: var(--position);
+  width: 2px;
+  margin-left: -1px;
+  background: #363636;
+  pointer-events: none;
+}
+
+.compare-handle {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 40px;
+  height: 40px;
+  padding: 0 9px;
+  transform: translate(-50%, -50%);
+  border: 2px solid #fff;
+  border-radius: 50%;
+  background: #363636;
+}
+
+.compare-handle::before,
+.compare-handle::after {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border: solid #fff;
+  border-width: 0 0 2px 2px;
+  transform: rotate(45deg);
+}
+
+.compare-handle::after {
+  transform: rotate(-135deg);
+}
+
+/* Invisible native range input on top of the images. It extends half a thumb width beyond both edges so that the
+   thumb center matches the divider position. */
+.compare-range {
+  -webkit-appearance: none;
+  appearance: none;
+  position: absolute;
+  top: 0;
+  left: -22px;
+  width: calc(100% + 44px);
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: ew-resize;
+  touch-action: pan-y;
+}
+
+.compare-range::-webkit-slider-runnable-track {
+  height: 100%;
+}
+
+.compare-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 44px;
+  height: 100%;
+}
+
+.compare-range::-moz-range-thumb {
+  width: 44px;
+  height: 100%;
+  border: none;
+}
+
+.compare-range:focus-visible + .compare-divider .compare-handle {
+  outline: 3px solid hsl(204, 86%, 53%);
+  outline-offset: 2px;
 }
 
 .publication-title,
@@ -71,27 +182,6 @@ body {
   margin-top: 2rem;
 }
 
-/* Placeholders for figures that are not yet available. Remove once all figures are in place. */
-.figure-placeholder {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 100%;
-  min-height: 260px;
-  margin-bottom: 1rem;
-  border: 2px dashed #bbb;
-  border-radius: 10px;
-  background: #f5f5f5;
-  color: #888;
-  font-size: 1.1rem;
-}
-
-.placeholder-text {
-  color: #888;
-  font-style: italic;
-  text-align: center;
-}
-
 .bibtex-header {
   display: flex;
   align-items: center;
@@ -106,6 +196,23 @@ body {
 #BibTeX pre {
   white-space: pre-wrap;
   word-break: break-word;
+}
+
+/* Qualitative results. */
+.results-gallery {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+}
+
+.results-gallery img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.results-gallery figcaption {
+  margin-top: 0.5rem;
 }
 
 /* Results table. */
@@ -191,7 +298,11 @@ body {
     font-size: 2rem;
   }
 
-  .figure-placeholder {
-    min-height: 180px;
+  .compare-label {
+    font-size: 0.7rem;
+  }
+
+  .results-gallery {
+    grid-template-columns: 1fr;
   }
 }

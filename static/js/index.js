@@ -1,4 +1,14 @@
 document.addEventListener('DOMContentLoaded', function () {
+  var slider = document.getElementById('teaser-slider');
+  if (!slider) return;
+
+  var range = slider.querySelector('.compare-range');
+  range.addEventListener('input', function () {
+    slider.style.setProperty('--position', range.value + '%');
+  });
+});
+
+document.addEventListener('DOMContentLoaded', function () {
   var button = document.getElementById('copy-bibtex');
   var bibtex = document.getElementById('bibtex');
   if (!button || !bibtex || !navigator.clipboard) {

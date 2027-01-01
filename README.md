@@ -28,8 +28,8 @@ that the files are served as they are.
 ## Updating the Content
 
 All content is in `index.html`. Places that still need content are marked with `TODO` comments. Figures go into
-`static/images/` and are referenced with relative paths (e.g. `./static/images/teaser.png`). Once all figures are
-in place, the `.figure-placeholder` and `.placeholder-text` styles in `static/css/index.css` can be removed.
+`static/images/` and are referenced with relative paths (e.g. `./static/images/method.png`). The two teaser images
+shown in the split view slider must have the same size and camera view.
 
 ## License and Acknowledgements
 

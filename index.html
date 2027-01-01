@@ -14,7 +14,7 @@
   <meta property="og:description" content="PointTreeFormer is an enhanced variant of ForestFormer3D for tree segmentation in 3D point clouds that reduces inference time by more than 90% and generalizes better across forest types and acquisition modalities.">
 
   <!-- TODO: once the teaser exists, add an absolute URL, e.g.
-  <meta property="og:image" content="https://ai4trees.github.io/pointtreeformer/static/images/teaser.png"> -->
+  <meta property="og:image" content="https://ai4trees.github.io/pointtreeformer/static/images/teaser_instance.webp"> -->
   <meta name="twitter:card" content="summary_large_image">
 
   <link href="https://fonts.googleapis.com/css?family=Google+Sans|Noto+Sans|Castoro" rel="stylesheet">
@@ -61,9 +61,9 @@
 
           <div class="column has-text-centered">
             <div class="publication-links">
-              <!-- TODO: replace href="#" and remove "is-static" once the paper is online. -->
               <span class="link-block">
-                <a href="#" class="external-link button is-normal is-rounded is-dark is-static" title="Coming soon">
+                <a href="https://openaccess.thecvf.com/content/WACV2027/papers/Burmeister_PointTreeFormer_Towards_Efficient_and_Generalizable_Tree_Segmentation_in_3D_Point_WACV_2027_paper.pdf"
+                   class="external-link button is-normal is-rounded is-dark">
                   <span class="icon"><i class="fas fa-file-pdf"></i></span>
                   <span>Paper</span>
                 </a>
@@ -75,9 +75,9 @@
                   <span>Code</span>
                 </a>
               </span>
-              <!-- TODO: add Zenodo link once the record is published. -->
               <span class="link-block">
-                <a href="#" class="external-link button is-normal is-rounded is-dark is-static" title="Coming soon">
+                <a href="https://zenodo.org/records/25834667"
+                   class="external-link button is-normal is-rounded is-dark">
                   <span class="icon"><i class="fas fa-database"></i></span>
                   <span>Model</span>
                 </a>
@@ -93,12 +93,19 @@
 <section class="hero teaser">
   <div class="container is-max-desktop">
     <div class="hero-body">
-      <!-- TODO: replace the placeholder with the teaser figure, e.g.
-      <img src="./static/images/teaser.png" alt="Teaser figure: tree instance segmentation results of PointTreeFormer" class="teaser-image"> -->
-      <div class="figure-placeholder">Teaser figure</div>
+      <div class="compare-slider" id="teaser-slider">
+        <img src="./static/images/teaser_instance.webp" width="1920" height="1080"
+             alt="Instance segmentation by PointTreeFormer: forest point cloud with each tree shown in a different color">
+        <img src="./static/images/teaser_semantic.webp" width="1920" height="1080" class="compare-overlay"
+             alt="Semantic segmentation by PointTreeFormer: the same point cloud with ground in gray, wood in brown, and leaves in green">
+        <span class="compare-label compare-label-left">Semantic segmentation</span>
+        <span class="compare-label compare-label-right">Instance segmentation</span>
+        <input type="range" class="compare-range" min="0" max="100" step="0.1" value="50" autocomplete="off"
+               aria-label="Move the divider between semantic and instance segmentation">
+        <div class="compare-divider" aria-hidden="true"><span class="compare-handle"></span></div>
+      </div>
       <h2 class="subtitle has-text-centered">
-        <!-- TODO: one-sentence teaser caption -->
-        PointTreeFormer segments individual trees in 3D point clouds.
+        PointTreeFormer segments individual trees and classifies points into ground, wood, and leaf.
       </h2>
     </div>
   </div>
@@ -162,9 +169,50 @@
     <div class="columns is-centered has-text-centered">
       <div class="column is-full-width">
         <h2 class="title is-3">Results</h2>
-        <!-- TODO: replace the placeholder with qualitative results, e.g.
-        <img src="./static/images/results.png" alt="Qualitative tree segmentation results"> -->
-        <div class="figure-placeholder">Qualitative results figure</div>
+        <div class="results-gallery">
+          <figure>
+            <a href="./static/images/results/bluecat.webp">
+              <img src="./static/images/results/bluecat.webp" width="1920" height="1080" loading="lazy"
+                   alt="Trees segmented by PointTreeFormer in the BlueCat subset of the FOR-instance V2 dataset, each shown in a different color">
+            </a>
+            <figcaption>FOR-instance V2, BlueCat</figcaption>
+          </figure>
+          <figure>
+            <a href="./static/images/results/robson_creek.webp">
+              <img src="./static/images/results/robson_creek.webp" width="1920" height="1080" loading="lazy"
+                   alt="Trees segmented by PointTreeFormer in the Robson Creek dataset, each shown in a different color">
+            </a>
+            <figcaption>Robson Creek</figcaption>
+          </figure>
+          <figure>
+            <a href="./static/images/results/ofental.webp">
+              <img src="./static/images/results/ofental.webp" width="1920" height="1080" loading="lazy"
+                   alt="Trees segmented by PointTreeFormer in the Ofental dataset, each shown in a different color">
+            </a>
+            <figcaption>Ofental</figcaption>
+          </figure>
+          <figure>
+            <a href="./static/images/results/forest_semantic.webp">
+              <img src="./static/images/results/forest_semantic.webp" width="1920" height="1080" loading="lazy"
+                   alt="Trees segmented by PointTreeFormer in the ForestSemantic dataset, each shown in a different color">
+            </a>
+            <figcaption>ForestSemantic</figcaption>
+          </figure>
+          <figure>
+            <a href="./static/images/results/3d_forest.webp">
+              <img src="./static/images/results/3d_forest.webp" width="1920" height="1080" loading="lazy"
+                   alt="Trees segmented by PointTreeFormer in the 3D Forest dataset, each shown in a different color">
+            </a>
+            <figcaption>3D Forest</figcaption>
+          </figure>
+          <figure>
+            <a href="./static/images/results/treelearn.webp">
+              <img src="./static/images/results/treelearn.webp" width="1920" height="1080" loading="lazy"
+                   alt="Trees segmented by PointTreeFormer in the TreeLearn dataset, each shown in a different color">
+            </a>
+            <figcaption>TreeLearn</figcaption>
+          </figure>
+        </div>
 
         <h3 class="title is-4 results-subtitle">Tree instance segmentation</h3>
         <div class="content has-text-justified">
@@ -254,12 +302,13 @@
         <span>Copy</span>
       </button>
     </div>
-    <pre><code id="bibtex">@inproceedings{burmeister-2027,
-  author = {Josafat-Mattias Burmeister and Stefan Reder Koithahn and Rico Richter and Konstantin Spie{\ss} and Gordon Nossack and Adrian Ziupka and Stefano Puliti and Rasmus Astrup and Jan-Peter Mund and J{\"u}rgen D{\"o}llner},
-  booktitle = {{IEEE}/{CVF} Winter Conference on Applications of Computer Vision},
-  publisher = {{IEEE}},
-  title = {{PointTreeFormer}: Towards Efficient and Generalizable Tree Segmentation in {3D} Point Clouds},
-  year = {2027},
+    <pre><code id="bibtex">@InProceedings{Burmeister_2027_WACV,
+    author    = {Burmeister, Josafat-Mattias and Koithahn, Stefan Reder and Richter, Rico and Spie{\ss}, Konstantin and Nossack, Gordon and Ziupka, Adrian and Puliti, Stefano and Astrup, Rasmus and Mund, Jan-Peter and D\"ollner, J\"urgen},
+    title     = {PointTreeFormer: Towards Efficient and Generalizable Tree Segmentation in 3D Point Clouds},
+    booktitle = {Proceedings of the IEEE/CVF Winter Conference on Applications of Computer Vision (WACV)},
+    month     = {January},
+    year      = {2027},
+    pages     = {10618-10627}
 }</code></pre>
   </div>
 </section>
